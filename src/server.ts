@@ -6,8 +6,16 @@ const app = express()
 app.use(express.json())
 const port = process.env.PORT || 3000
 
-app.get('/teste', (req: Request, res: Response) => {
-    res.json({message: 'Servidor on'})
+app.get('/teste', async (req: Request, res: Response) => {
+    try{
+        const usuarios = await prismaClient.usuario.findMany()
+        res.json(usuarios) 
+    }catch (err:any){
+        res.status(500).json({
+            err: 'erro',
+            detalhe: err
+        })
+    }
 })
 
 app.post('/teste', async (req:Request, res:Response) => {
